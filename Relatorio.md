@@ -116,7 +116,6 @@ def main():
 
 if __name__ == "__main__":
     main()
-Explicação do código (feita por mim):
 
 O programa foi dividido em três funções. ler_notas() fica em loop pedindo uma nota por vez; se o usuário digitar fim, o loop para.. Também há validação de faixa (0 a 10). calcular_media() recebe a lista e lança uma exceção se ela estiver vazia, evitando divisão por zero. main() orquestra tudo e formata a saída com duas casas decimais.
 Análise crítica da solução produzida:
