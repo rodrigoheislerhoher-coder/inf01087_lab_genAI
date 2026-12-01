@@ -1,0 +1,18 @@
+Código gerado (resposta do assistente):
+
+python """ Programa: Calcula a média de notas digitadas pelo usuário.
+
+Exemplo de entrada: 7.5 8.0 6.5 fim
+
+Exemplo de saída: Média das notas: 7.33
+
+Observação de segurança: - O programa não executa o que o usuário digita (não usa eval/exec), evitando execução de código malicioso. - Entradas são convertidas com float() dentro de try/except. - Para uso real, limitar o tamanho da entrada e validar faixa (0 a 10). """
+
+def ler_notas(): """Lê notas até o usuário digitar 'fim'. Retorna lista de floats.""" notas = [] while True: entrada = input("Digite uma nota (ou 'fim' para encerrar): ").strip() if entrada.lower() == "fim": break try: nota = float(entrada) # converte para número if nota < 0 or nota > 10: # valida faixa print("Nota inválida: deve estar entre 0 e 10.") continue notas.append(nota) except ValueError: print("Entrada inválida: digite um número ou 'fim'.") return notas
+
+def calcular_media(notas): """Calcula a média; lança ValueError se a lista estiver vazia.""" if not notas: raise ValueError("Não é possível calcular a média de uma lista vazia.") return sum(notas) / len(notas)
+
+def main(): notas = ler_notas() try: media = calcular_media(notas) print(f"Média das notas: {media:.2f}") except ValueError as e: print(f"Erro: {e}")
+
+if name == "main": main()
+
